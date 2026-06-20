@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timetable Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark">TT</span>
+        <div>
+          <h1>TimeTable Pro</h1>
+          <p>Create beautiful class schedules in minutes</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="button button-secondary" id="loadSavedBtn" type="button">Load Saved Timetable</button>
+        <button class="button button-primary" id="createNewBtn" type="button">Create New Timetable</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="welcome-screen section-active" id="welcomeScreen">
+        <div class="welcome-panel card">
+          <div class="welcome-intro">
+            <h2>Build your class planner effortlessly</h2>
+            <p>Schedule classes, breaks, and lab sessions with a clean editor, auto-fill, export tools, and shareable links.</p>
+            <div class="welcome-actions">
+              <button class="button button-primary" id="createTimetableBtn" type="button">Create New Timetable</button>
+              <button class="button button-secondary" id="loadTimetableBtn" type="button">Load Saved Timetable</button>
+            </div>
+          </div>
+          <div class="welcome-features">
+            <article class="feature-card">
+              <i class="fa-solid fa-rocket"></i>
+              <h3>Fast setup</h3>
+              <p>Guided wizard builds your schedule step-by-step.</p>
+            </article>
+            <article class="feature-card">
+              <i class="fa-solid fa-calendar-days"></i>
+              <h3>Smart planner</h3>
+              <p>Auto-fill, break support, and subject load balancing.</p>
+            </article>
+            <article class="feature-card">
+              <i class="fa-solid fa-file-export"></i>
+              <h3>Export ready</h3>
+              <p>Download PNG, PDF, or print a clean timetable instantly.</p>
+            </article>
+          </div>
+        </div>
+        <div class="saved-list card" id="recentSavedList">
+          <div class="section-title">
+            <h3>Recently used timetables</h3>
+          </div>
+          <div class="saved-grid" id="savedSlotsContainer"></div>
+        </div>
+      </section>
+
+      <section class="wizard-screen" id="setupWizard" aria-hidden="true">
+        <div class="wizard-header card">
+          <div>
+            <p class="eyebrow">Setup Wizard</p>
+            <h2>Step <span id="wizardStepNumber">1</span> / 4</h2>
+            <p id="wizardStepDescription">Enter the basic timetable details.</p>
+          </div>
+          <div class="wizard-progress">
+            <div class="progress-bar" aria-hidden="true">
+              <div class="progress-track"></div>
+            </div>
+          </div>
+        </div>
+        <div class="wizard-body card">
+          <div class="wizard-content">
+            <form class="wizard-form" id="wizardForm" novalidate>
+              <div class="wizard-step" data-step="1">
+                <div class="form-grid">
+                  <label>
+                    Institution Name <span class="required">*</span>
+                    <input type="text" name="institutionName" id="institutionName" maxlength="100" required />
+                    <div class="input-error" id="institutionNameError"></div>
+                  </label>
+                  <label>
+                    Institution Logo
+                    <input type="file" id="institutionLogo" accept="image/*" />
+                    <div class="input-error" id="institutionLogoError"></div>
+                  </label>
+                  <label>
+                    Timetable Type
+                    <select id="timetableType" name="timetableType">
+                      <option value="School">School</option>
+                      <option value="College">College</option>
+                      <option value="University">University</option>
+                      <option value="Personal">Personal</option>
+                    </select>
+                  </label>
+                  <label>
+                    Class / Section Name <span class="required">*</span>
+                    <input type="text" name="className" id="className" maxlength="100" required />
+                    <div class="input-error" id="classNameError"></div>
+                  </label>
+                  <label>
+                    Academic Year <span class="required">*</span>
+                    <input type="text" name="academicYear" id="academicYear" placeholder="2024-2025" maxlength="20" required />
+                    <div class="input-error" id="academicYearError"></div>
+                  </label>
+                  <fieldset class="working-days-group">
+                    <legend>Working Days <span class="required">*</span></legend>
+                    <div class="checkbox-grid" id="workingDaysContainer">
+                      <label><input type="checkbox" value="Mon" checked /> Mon</label>
+                      <label><input type="checkbox" value="Tue" checked /> Tue</label>
+                      <label><input type="checkbox" value="Wed" checked /> Wed</label>
+                      <label><input type="checkbox" value="Thu" checked /> Thu</label>
+                      <label><input type="checkbox" value="Fri" checked /> Fri</label>
+                      <label><input type="checkbox" value="Sat" /> Sat</label>
+                      <label><input type="checkbox" value="Sun" /> Sun</label>
+                    </div>
+                    <div class="input-error" id="workingDaysError"></div>
+                  </fieldset>
+                </div>
+              </div>
+
+              <div class="wizard-step" data-step="2" hidden>
+                <div class="form-grid">
+                  <label>
+                    Start Time <span class="required">*</span>
+                    <input type="time" name="startTime" id="startTime" required />
+                    <div class="input-error" id="startTimeError"></div>
+                  </label>
+                  <label>
+                    End Time <span class="required">*</span>
+                    <input type="time" name="endTime" id="endTime" required />
+                    <div class="input-error" id="endTimeError"></div>
+                  </label>
+                  <label>
+                    Period Duration <span class="required">*</span>
+                    <select id="periodDuration" name="periodDuration">
+                      <option value="30">30 min</option>
+                      <option value="40">40 min</option>
+                      <option value="45">45 min</option>
+                      <option value="50">50 min</option>
+                      <option value="60">60 min</option>
+                    </select>
+                    <div class="input-error" id="periodDurationError"></div>
+                  </label>
+                  <div class="break-settings" id="breakSettingsContainer">
+                    <div class="break-row" data-break-index="0">
+                      <div class="break-row-header">
+                        <h4>Short Break</h4>
+                        <button class="button button-tertiary" type="button" data-remove-break="0">Remove</button>
+                      </div>
+                      <label>
+                        After period
+                        <input type="number" min="1" class="break-after" data-break-index="0" value="3" />
+                      </label>
+                      <label>
+                        Duration (mins)
+                        <input type="number" min="5" max="120" class="break-duration" data-break-index="0" value="15" />
+                      </label>
+                    </div>
+                    <div class="break-row" data-break-index="1">
+                      <div class="break-row-header">
+                        <h4>Lunch Break</h4>
+                        <button class="button button-tertiary" type="button" data-remove-break="1">Remove</button>
+                      </div>
+                      <label>
+                        After period
+                        <input type="number" min="1" class="break-after" data-break-index="1" value="5" />
+                      </label>
+                      <label>
+                        Duration (mins)
+                        <input type="number" min="10" max="120" class="break-duration" data-break-index="1" value="30" />
+                      </label>
+                    </div>
+                  </div>
+                  <button class="button button-secondary" type="button" id="addBreakBtn">Add another break</button>
+                </div>
+                <div class="time-preview card preview-panel">
+                  <h3>Time preview</h3>
+                  <ul id="timePreviewList" class="time-preview-list"></ul>
+                  <p class="summary-text">Total periods per day: <strong id="totalPeriodsOutput">0</strong></p>
+                </div>
+              </div>
+
+              <div class="wizard-step" data-step="3" hidden>
+                <div class="subjects-panel">
+                  <div class="subject-form card">
+                    <h3>Add a subject</h3>
+                    <div class="form-grid">
+                      <label>
+                        Subject Name <span class="required">*</span>
+                        <input type="text" id="subjectName" required />
+                        <div class="input-error" id="subjectNameError"></div>
+                      </label>
+                      <label>
+                        Subject Code
+                        <input type="text" id="subjectCode" />
+                      </label>
+                      <label>
+                        Teacher Name
+                        <input type="text" id="teacherName" />
+                      </label>
+                      <label>
+                        Color <span class="required">*</span>
+                        <input type="color" id="subjectColor" value="#4f46e5" />
+                        <div class="input-error" id="subjectColorError"></div>
+                      </label>
+                      <label>
+                        Periods per week <span class="required">*</span>
+                        <input type="number" id="periodsPerWeek" min="1" max="30" value="1" required />
+                        <div class="input-error" id="periodsPerWeekError"></div>
+                      </label>
+                      <label>
+                        Room / Lab
+                        <input type="text" id="subjectRoom" />
+                      </label>
+                    </div>
+                    <div class="subject-form-actions">
+                      <button class="button button-primary" id="addSubjectBtn" type="button">Add Subject</button>
+                      <button class="button button-secondary" id="clearSubjectFormBtn" type="button">Clear</button>
+                    </div>
+                  </div>
+                  <div class="subject-list card">
+                    <div class="section-title"><h3>Subjects</h3></div>
+                    <div class="subject-cards" id="subjectCardsContainer"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wizard-step" data-step="4" hidden>
+                <div class="review-panel card">
+                  <h3>Review & Generate</h3>
+                  <div class="review-grid">
+                    <div>
+                      <h4>Institution</h4>
+                      <p id="reviewInstitution"></p>
+                    </div>
+                    <div>
+                      <h4>Class / Semester</h4>
+                      <p id="reviewClass"></p>
+                    </div>
+                    <div>
+                      <h4>Academic Year</h4>
+                      <p id="reviewYear"></p>
+                    </div>
+                    <div>
+                      <h4>Working days</h4>
+                      <p id="reviewDays"></p>
+                    </div>
+                    <div>
+                      <h4>Period count</h4>
+                      <p id="reviewPeriodCount"></p>
+                    </div>
+                    <div>
+                      <h4>Subjects added</h4>
+                      <p id="reviewSubjectsCount"></p>
+                    </div>
+                  </div>
+                  <div class="subject-summary-table" id="reviewSubjectList"></div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="wizard-footer">
+            <button class="button button-secondary" id="wizardPrevBtn" type="button">Previous</button>
+            <button class="button button-primary" id="wizardNextBtn" type="button">Next</button>
+            <button class="button button-primary" id="wizardGenerateBtn" type="button" hidden>Generate Timetable</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="editor-screen" id="timetableEditor" aria-hidden="true">
+        <div class="editor-toolbar card">
+          <div class="editor-brand">
+            <div class="editor-logo" id="headerLogoContainer"></div>
+            <div>
+              <p id="headerType"></p>
+              <h2 id="headerTitle">Class 10-A</h2>
+              <p id="headerYear"></p>
+            </div>
+          </div>
+          <div class="editor-actions">
+            <button class="button button-tertiary" id="editSettingsBtn" type="button"><i class="fa-solid fa-gear"></i> Edit Settings</button>
+            <button class="button button-tertiary" id="themeSwitcherBtn" type="button"><i class="fa-solid fa-palette"></i> Theme</button>
+            <button class="button button-secondary" id="saveBtn" type="button"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+            <button class="button button-tertiary" id="printBtn" type="button"><i class="fa-solid fa-print"></i> Print</button>
+            <div class="dropdown export-dropdown">
+              <button class="button button-primary" id="exportBtn" type="button"><i class="fa-solid fa-file-export"></i> Export</button>
+              <div class="dropdown-menu" id="exportMenu">
+                <button class="dropdown-item" data-export="png">PNG</button>
+                <button class="dropdown-item" data-export="pdf">PDF</button>
+                <button class="dropdown-item" data-export="print">HTML Print</button>
+                <button class="dropdown-item" data-export="link">Share Link</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="editor-main">
+          <aside class="sidebar card" id="leftSidebar">
+            <div class="panel heading-panel">
+              <h3>Timetable Themes</h3>
+              <div class="theme-list" id="themeList"></div>
+            </div>
+            <div class="panel summary-panel">
+              <h3>Subject load</h3>
+              <div id="subjectSummaryPanel"></div>
+            </div>
+            <div class="panel quick-actions">
+              <h3>Quick actions</h3>
+              <button class="button button-primary" id="autoFillBtn" type="button">Auto Fill Timetable</button>
+              <button class="button button-secondary" id="clearAllBtn" type="button">Clear All Cells</button>
+              <button class="button button-secondary" id="undoBtn" type="button">Undo</button>
+              <button class="button button-secondary" id="lockToggleBtn" type="button">Lock Timetable</button>
+            </div>
+            <div class="panel stats-panel card-stats">
+              <h3>Overview</h3>
+              <div class="stats-row"><span>Total assigned</span><strong id="statsAssigned">0</strong></div>
+              <div class="stats-row"><span>Free periods</span><strong id="statsFree">0</strong></div>
+              <div class="stats-row"><span>Completion</span><strong id="statsCompletion">0%</strong></div>
+            </div>
+          </aside>
+          <section class="editor-grid-area">
+            <div class="grid-toolbar card">
+              <div class="grid-meta"><span id="gridDaysCount"></span> days · <span id="gridPeriodCount"></span> periods + breaks</div>
+              <div class="grid-instructions">Click a cell to assign a subject. Use keyboard arrows to navigate.</div>
+            </div>
+            <div class="grid-wrapper" id="timetableWrapper">
+              <table class="timetable-grid" id="timetableGrid" aria-label="Class timetable"></table>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="popover" id="cellPicker" hidden>
+    <div class="popover-content">
+      <h4>Select subject</h4>
+      <div id="cellSubjectOptions" class="popover-options"></div>
+      <button class="button button-secondary" id="clearCellBtn" type="button">Clear</button>
+    </div>
+  </div>
+
+  <div class="modal" id="savedSlotsModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="savedModalClose" type="button"><i class="fa-solid fa-xmark"></i></button>
+      <h3>Saved Timetables</h3>
+      <div id="savedSlotsModalContent" class="saved-grid"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/subjects.js"></script>
+  <script src="assets/js/timetable.js"></script>
+  <script src="assets/js/export.js"></script>
+  <script src="assets/js/ui.js"></script>
+</body>
+</html>

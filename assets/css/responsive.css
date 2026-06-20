@@ -1,0 +1,121 @@
+@media (max-width: 1440px) {
+  .welcome-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1280px) {
+  .editor-main {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    order: 2;
+  }
+}
+
+@media (max-width: 1024px) {
+  .app-shell {
+    padding: 18px;
+  }
+
+  .header-actions {
+    justify-content: flex-end;
+  }
+
+  .form-grid,
+  .review-grid,
+  .subjects-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .working-days-group {
+    grid-column: span 1;
+  }
+
+  .wizard-header,
+  .editor-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timetable-grid {
+    min-width: 720px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .editor-actions {
+    width: 100%;
+  }
+
+  .editor-toolbar,
+  .main-content,
+  .grid-toolbar {
+    gap: 14px;
+  }
+
+  .theme-list,
+  .subject-cards,
+  .saved-grid,
+  .welcome-features {
+    grid-template-columns: 1fr;
+  }
+
+  .popover-content {
+    width: calc(100vw - 32px);
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .brand h1 {
+    font-size: 1.3rem;
+  }
+
+  .brand p,
+  .grid-instructions {
+    font-size: 0.92rem;
+  }
+
+  .form-grid {
+    gap: 14px;
+  }
+
+  .wizard-footer,
+  .header-actions,
+  .editor-actions {
+    flex-direction: column;
+  }
+
+  .theme-option,
+  .subject-card,
+  .saved-card,
+  .feature-card {
+    padding: 16px;
+  }
+
+  .timetable-grid {
+    min-width: 640px;
+  }
+
+  .time-cell {
+    min-width: 140px;
+  }
+}
